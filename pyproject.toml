@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muse-agent"
+version = "0.1.0"
+description = "Muse - an autonomous, local-first visual research and image collection agent"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "python-multipart>=0.0.9",
+  "httpx>=0.27",
+  "pillow>=11.3",            # 11.3+ ships AVIF support
+  "opencv-python-headless>=4.10",
+  "numpy>=2.0",
+  "imagehash>=4.3",
+  "onnxruntime>=1.20",
+  "tokenizers>=0.20",
+  "playwright>=1.49",
+  "keyring>=25",
+  "defusedxml>=0.7",
+  "resvg-py>=0.1",
+  "truststore>=0.10",         # verify TLS against the operating system trust store
+  "fastmcp>=2.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "pyinstaller>=6.10"]
+
+[project.scripts]
+muse = "muse.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.setuptools.package-data]
+muse = ["browser/*.js", "webui/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+  "network: talks to real public sources (deselected by default)",
+  "model: needs the SigLIP model files",
+  "browser: launches Chromium",
+]
+addopts = "-m 'not network' -q"

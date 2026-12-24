@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Muse</title>
+<style>
+  :root { color-scheme: dark light; --bg: #161616; --ink: #f2f0ec; --soft: #9b9995; --mark: #f4452f; }
+  @media (prefers-color-scheme: light) { :root { --bg: #e4e4e1; --ink: #191919; --soft: #62615e; --mark: #d62f1a; } }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; place-content: center; justify-items: center; gap: 22px; background: var(--bg); color: var(--ink); font: 14px/1.5 "Segoe UI", sans-serif; text-align: center; }
+  svg { width: 132px; fill: none; stroke: var(--mark); stroke-width: 5; stroke-linecap: round; }
+  path { stroke-dasharray: 460; stroke-dashoffset: 460; animation: draw 1.6s cubic-bezier(.6, 0, .2, 1) infinite alternate; }
+  p { margin: 0; max-width: 44ch; color: var(--soft); white-space: pre-line; }
+  .failed path { animation: none; stroke-dashoffset: 0; }
+  .failed p { color: var(--ink); }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { path { animation: none; stroke-dashoffset: 0; } }
+</style>
+</head>
+<body>
+  <svg viewBox="0 0 160 110" aria-hidden="true"><path d="M112 14C74 2 18 16 11 52c-6 32 34 48 76 45 38-3 66-22 62-51C145 18 104 6 66 13"/></svg>
+  <p id="status" role="status">Opening your library</p>
+  <script>
+    function failed(text) { document.body.className = "failed"; document.getElementById("status").textContent = text; }
+  </script>
+</body>
+</html>

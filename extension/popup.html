@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Muse</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><h1>Muse</h1><p id="status" role="status"></p></header>
+  <form id="pair" hidden>
+    <label for="code">Pairing code</label>
+    <p>In Muse, open Settings, then Extension and assistants, and copy the code.</p>
+    <input id="code" type="password" autocomplete="off" required>
+    <button>Pair</button>
+  </form>
+  <main id="grid" aria-label="Images on this page"></main>
+  <footer hidden><button id="all" type="button">Select all</button><button id="save" type="button" disabled>Save</button></footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

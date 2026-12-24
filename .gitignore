@@ -1,0 +1,24 @@
+# The user's images and private data never belong in the source repository
+/Muse-Library/
+.env
+.env.*
+!.env.example
+
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+node_modules/
+/backend/muse/webui/
+/desktop/build/
+/dist/
+/desktop/src-tauri/target/
+/desktop/src-tauri/gen/
+
+*.log
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

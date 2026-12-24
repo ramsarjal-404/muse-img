@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "muse": {
+      "command": ".venv/Scripts/python.exe",
+      "args": ["-m", "muse", "mcp"]
+    }
+  }
+}
